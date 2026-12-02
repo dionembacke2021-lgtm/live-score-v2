@@ -1,0 +1,158 @@
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --border: #334155;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --orange: #f77f00;
+  --green: #009e60;
+  --accent: #fbbf24;
+  --success: #86efac;
+  --error: #fca5a5;
+  --radius: 12px;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1 {
+  text-transform: uppercase;
+}
+
+header {
+  padding: clamp(1.25rem, 4vw, 2.5rem) 1rem;
+  text-align: center;
+  background: linear-gradient(90deg, var(--orange), var(--green));
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .35);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .35);
+}
+
+main {
+  padding: 1rem;
+  text-align: center;
+}
+
+/* Tableau */
+table {
+  width: 100%;
+  max-width: 640px;
+  margin: 2rem auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+}
+
+th, td {
+  padding: .75rem 1rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+
+thead th {
+  background: #0b1222;
+  color: var(--muted);
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+tbody tr { transition: background .2s; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #ffffff0d; }
+
+tbody tr:first-child {
+  background: #f77f0033;
+  font-weight: bold;
+}
+tbody tr:first-child:hover { background: #f77f004d; }
+
+td { font-variant-numeric: tabular-nums; }
+
+#leader {
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  font-weight: 600;
+}
+
+#etat {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+/* Formulaire */
+form {
+  display: grid;
+  gap: .75rem;
+  max-width: 360px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+input, button {
+  padding: .65rem .8rem;
+  font: inherit;
+  border-radius: 8px;
+}
+
+input {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+input::placeholder { color: var(--muted); }
+
+button {
+  border: 0;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(90deg, var(--orange), var(--green));
+  cursor: pointer;
+  transition: transform .15s, filter .15s;
+}
+button:hover { filter: brightness(1.1); transform: translateY(-1px); }
+button:active { transform: translateY(0); }
+button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+#message {
+  min-height: 1.5em;
+  font-weight: bold;
+  color: var(--success);
+}
+#message.error { color: var(--error); }
+
+/* Mobile : le tableau défile sans casser la page */
+@media (max-width: 520px) {
+  table { display: block; overflow-x: auto; }
+  th, td { padding: .6rem .7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
