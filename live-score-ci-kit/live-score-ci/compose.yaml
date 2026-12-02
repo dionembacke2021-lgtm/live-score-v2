@@ -1,0 +1,13 @@
+services:
+  web:
+    build: .
+    image: live-score:1.0
+    ports:
+      - "8000:8000"
+    environment:
+      APP_TITRE: "Coupe des Filieres - UIYA"
+      ADMIN_TOKEN: "${ADMIN_TOKEN:-changez-moi}"
+    volumes:
+      - scores:/app/data
+volumes:
+  scores:
