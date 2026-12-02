@@ -1,0 +1,3 @@
+Le conteneur demarre mais la page /api/classement.php affiche une erreur 500.
+Journal : PHP Fatal error: Uncaught Error: Failed opening required "/app/public/api/../../src/Classement.php"
+Que manque-t-il dans le Dockerfile ?

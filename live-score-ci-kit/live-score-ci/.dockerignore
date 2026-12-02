@@ -1,0 +1,13 @@
+.git
+.github
+tests
+outils
+tp1
+tp2b
+mission
+solutions
+site-statique
+registry
+*.md
+.env
+compose.yaml
